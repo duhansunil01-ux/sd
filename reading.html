@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading — Dr. Sunil Duhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .shelf { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+  .shelf-head { display: flex; gap: 28px; align-items: end; flex-wrap: wrap;
+    margin: 24px 0 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .shelf-head h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+  .shelf-head .count { font-size: 11px; color: var(--muted);
+    letter-spacing: .12em; text-transform: uppercase; }
+  .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 24px; margin-bottom: 48px; }
+  .book { display: block; color: var(--fg); transition: transform .3s; }
+  .book:hover { transform: translateY(-4px); }
+  .book-cover { aspect-ratio: 2/3; border-radius: 4px; border: 1px solid var(--border);
+    box-shadow: 0 10px 30px -10px color-mix(in oklch, var(--fg) 14%, transparent);
+    position: relative; overflow: hidden; margin-bottom: 12px; background: var(--bg-sunk);
+    padding: 14px; display: flex; flex-direction: column;
+    justify-content: space-between; transition: box-shadow .3s; }
+  .book:hover .book-cover { box-shadow: 0 20px 40px -10px color-mix(in oklch, var(--accent) 30%, transparent); }
+  .book-cover[data-hue="1"] { background: color-mix(in oklch, var(--a-blue) 35%, var(--bg-elev)); }
+  .book-cover[data-hue="2"] { background: color-mix(in oklch, var(--a-magenta) 30%, var(--bg-elev)); }
+  .book-cover[data-hue="3"] { background: color-mix(in oklch, var(--a-green) 32%, var(--bg-elev)); }
+  .book-cover[data-hue="4"] { background: color-mix(in oklch, var(--a-amber) 36%, var(--bg-elev)); }
+  .book-cover[data-hue="5"] { background: color-mix(in oklch, var(--fg) 12%, var(--bg-elev)); }
+  .book-cover .bk-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+    color: oklch(20% 0.02 250); line-height: 1.15; }
+  .book-cover .bk-author { font-size: 11px; color: oklch(20% 0.02 250); opacity: .7; }
+  .book-cover .bk-stripe { position: absolute; left: 0; top: 0; bottom: 0;
+    width: 8px; background: rgba(0,0,0,.18); }
+  .book-meta { display: flex; justify-content: space-between; font-size: 11px;
+    color: var(--muted); letter-spacing: .04em; margin-bottom: 4px; }
+  .book-name { font-size: 13px; line-height: 1.3; margin-bottom: 2px; }
+  .book-auth { font-size: 11px; color: var(--fg-soft); }
+  .book-rating { color: var(--accent); letter-spacing: 2px; font-size: 11px; margin-top: 4px; }
+  .now-banner { display: grid; grid-template-columns: 200px 1fr; gap: 32px;
+    align-items: center; padding: 28px; border: 1px solid var(--border);
+    border-radius: 12px; background: var(--bg-elev); margin: 24px 0 12px;
+    overflow: hidden; position: relative; }
+  .now-banner::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 0% 50%, color-mix(in oklch, var(--accent) 12%, transparent), transparent 50%);
+    pointer-events: none; }
+  @media (max-width: 720px) { .now-banner { grid-template-columns: 1fr; } }
+  .now-banner .book-cover { margin: 0; aspect-ratio: 2/3; max-width: 200px; }
+  .now-banner h3 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; }
+  .now-banner .progress { height: 4px; background: var(--bg-sunk); border-radius: 4px;
+    overflow: hidden; margin-top: 16px; max-width: 380px; }
+  .now-banner .progress > span { display: block; height: 100%;
+    background: var(--accent); width: var(--p, 40%); }
+  .now-banner .pct { font-size: 11px; color: var(--muted); margin-top: 6px;
+    letter-spacing: .12em; text-transform: uppercase; }
+</style>
+</head>
+<body data-page="reading">
+
+<main data-accent="amber">
+
+  <div class="page-head">
+    <div class="eyebrow reveal">books · since 2020 · public log</div>
+    <h1 class="page-title reveal" data-d="1">What I'm <em>Reading</em>, Slowly.</h1>
+    <p class="page-lede reveal" data-d="2">A Mix of Water, Ceramics, Science History and the Occasional Novel. Ratings Are Vibes, Not Judgments.</p>
+  </div>
+
+  <div class="shelf">
+
+    <div class="now-banner reveal">
+      <div class="book-cover" data-hue="1" style="margin: 0;">
+        <span class="bk-stripe"></span>
+        <div></div>
+        <div>
+          <div class="bk-title">when the rivers run dry</div>
+          <div class="bk-author">fred pearce</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin: 0 0 12px;">currently reading</div>
+        <h3>When the Rivers Run Dry</h3>
+        <div style="color: var(--fg-soft); font-size: 13px;">fred pearce</div>
+        <div style="font-size: 13px; color: var(--fg-soft); margin-top: 14px; max-width: 50ch;">
+          a global tour of disappearing groundwater. resonates uncomfortably with what we see in pali and the thar — slow-motion crises that don't make headlines.
+        </div>
+        <div class="progress"><span style="--p: 48%;"></span></div>
+        <div class="pct">chapter 9 / 22 · 48%</div>
+      </div>
+    </div>
+
+    <div class="shelf-head reveal">
+      <h2>2026</h2>
+      <span class="count">5 books</span>
+    </div>
+
+    <div class="books-grid">
+      <a class="book reveal" data-d="1" href="#">
+        <div class="book-cover" data-hue="1"><span class="bk-stripe"></span><div></div>
+          <div><div class="bk-title">When the Rivers Run Dry</div><div class="bk-author">Fred Pearce</div></div></div>
+        <div class="book-meta"><span>apr</span><span>water</span></div>
+        <div class="book-name">When the Rivers Run Dry</div>
+        <div class="book-auth">Fred Pearce</div>
+        <div class="book-rating">★★★★★</div>
+      </a>
+      <a class="book reveal" data-d="2" href="#">
+        <div class="book-cover" data-hue="3"><span class="bk-stripe"></span><div></div>
+          <div><div class="bk-title">The Water Will Come</div><div class="bk-author">Jeff Goodell</div></div></div>
+        <div class="book-meta"><span>mar</span><span>climate</span></div>
+        <div class="book-name">The Water Will Come</div>
+        <div class="book-auth">Jeff Goodell</div>
+        <div class="book-rating">★★★★☆</div>
+      </a>
+      <a class="book reveal" data-d="3" href="#">
+        <div class="book-cover" data-hue="4"><span class="bk-stripe"></span><div></div>
+          <div><div class="bk-title">Introduction to Ceramics</div><div class="bk-author">Kingery, Bowen &amp; Uhlmann</div></div></div>
+        <div class="book-meta"><span>feb</span><span>textbook</span></div>
+        <div class="book-name">Introduction to Ceramics</div>
+        <div class="book-auth">Kingery, Bowen &amp; Uhlmann</div>
+        <div class="book-rating">★★★★★</div>
+      </a>
+      <a class="book reveal" data-d="4" href="#">
+        <div class="book-cover" data-hue="2"><span class="bk-stripe"></span><div></div>
+          <div><div class="bk-title">The Ministry for the Future</div><div class="bk-author">Kim Stanley Robinson</div></div></div>
+        <div class="book-meta"><span>jan</span><span>fiction</span></div>
+        <div class="book-name">The Ministry for the Future</div>
+        <div class="book-auth">Kim Stanley Robinson</div>
+        <div class="book-rating">★★★★☆</div>
+      </a>
+      <a class="book reveal" data-d="5" href="#">
+        <div class="book-cover" data-hue="5"><span class="bk-stripe"></span><div></div>
+          <div><div class="bk-title">Small is Beautiful</div><div class="bk-author">E. F. Schumacher</div></div></div>
+        <div class="book-meta"><span>jan</span><span>re-read</span></div>
+        <div class="book-name">Small is Beautiful</div>
+        <div class="book-auth">E. F. Schumacher</div>
+        <div class="book-rating">★★★★★</div>
+      </a>
+    </div>
+
+    <div class="shelf-head reveal">
+      <h2>2025</h2>
+      <span class="count">11 books · most loved: <em style="color: var(--accent); font-style: normal;">silent spring</em></span>
+    </div>
+
+    <div class="books-grid">
+      <a class="book reveal" data-d="1" href="#"><div class="book-cover" data-hue="3"><span class="bk-stripe"></span><div></div><div><div class="bk-title">Silent Spring</div><div class="bk-author">Rachel Carson</div></div></div><div class="book-meta"><span>dec</span><span>classic</span></div><div class="book-name">Silent Spring</div><div class="book-auth">Rachel Carson</div><div class="book-rating">★★★★★</div></a>
+      <a class="book reveal" data-d="2" href="#"><div class="book-cover" data-hue="4"><span class="bk-stripe"></span><div></div><div><div class="bk-title">Cadillac Desert</div><div class="bk-author">Marc Reisner</div></div></div><div class="book-meta"><span>oct</span><span>water</span></div><div class="book-name">Cadillac Desert</div><div class="book-auth">Marc Reisner</div><div class="book-rating">★★★★★</div></a>
+      <a class="book reveal" data-d="3" href="#"><div class="book-cover" data-hue="1"><span class="bk-stripe"></span><div></div><div><div class="bk-title">The Rajasthan Canal Project</div><div class="bk-author">A. K. Roy</div></div></div><div class="book-meta"><span>sep</span><span>history</span></div><div class="book-name">The Rajasthan Canal Project</div><div class="book-auth">A. K. Roy</div><div class="book-rating">★★★★☆</div></a>
+      <a class="book reveal" data-d="4" href="#"><div class="book-cover" data-hue="2"><span class="bk-stripe"></span><div></div><div><div class="bk-title">Dying Wisdom</div><div class="bk-author">Cse / Agarwal &amp; Narain</div></div></div><div class="book-meta"><span>jul</span><span>water</span></div><div class="book-name">Dying Wisdom</div><div class="book-auth">Agarwal &amp; Narain</div><div class="book-rating">★★★★★</div></a>
+      <a class="book reveal" data-d="5" href="#"><div class="book-cover" data-hue="5"><span class="bk-stripe"></span><div></div><div><div class="bk-title">The Structure of Scientific Revolutions</div><div class="bk-author">Thomas Kuhn</div></div></div><div class="book-meta"><span>may</span><span>philosophy</span></div><div class="book-name">The Structure of Scientific Revolutions</div><div class="book-auth">Thomas Kuhn</div><div class="book-rating">★★★★☆</div></a>
+      <a class="book reveal" data-d="6" href="#"><div class="book-cover" data-hue="3"><span class="bk-stripe"></span><div></div><div><div class="bk-title">The Man Who Fed the World</div><div class="bk-author">Leon Hesser</div></div></div><div class="book-meta"><span>mar</span><span>biography</span></div><div class="book-name">The Man Who Fed the World</div><div class="book-auth">Leon Hesser</div><div class="book-rating">★★★★☆</div></a>
+    </div>
+  </div>
+
+</main>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+
+
+</body></html>

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certifications — Dr. Sunil Duhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .cert-wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
+
+  .cert-filter {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    padding: 16px 0;
+    margin-bottom: 28px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-filter .label {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-right: 6px;
+  }
+  .filter-count { margin-left: auto; font-size: 11px; color: var(--muted);
+    letter-spacing: .08em; text-transform: uppercase; }
+
+  .cert-cat {
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+  }
+  @media (max-width: 760px) { .cert-cat { grid-template-columns: 1fr; gap: 16px; } }
+
+  .cert-cat-head {
+    position: sticky; top: 80px; align-self: start;
+  }
+  .cert-cat-head h2 {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+  }
+  .cert-cat-head .cat-num {
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .cert-cat-head .cat-count {
+    font-size: 11px; color: var(--muted);
+  }
+
+  .cert-list { display: grid; gap: 12px; }
+  .cert {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    background: var(--bg-elev);
+    transition: border-color .25s, transform .25s, background .25s;
+    position: relative;
+  }
+  .cert:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .cert-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .cert-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .cert-time {
+    font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .cert-org {
+    font-size: 12px; color: var(--fg-soft);
+    margin: 0 0 6px;
+    line-height: 1.5;
+  }
+  .cert-desc {
+    font-size: 12px; color: var(--muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .cert-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    margin-left: 8px;
+    border-radius: 3px;
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: color-mix(in oklch, var(--accent) 15%, transparent);
+    color: var(--accent);
+    border: 1px solid color-mix(in oklch, var(--accent) 35%, transparent);
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body data-page="certifications">
+
+<main data-accent="amber">
+
+  <div class="page-head">
+    <div class="eyebrow reveal">professional development · 2020 → 2026</div>
+    <h1 class="page-title reveal" data-d="1">Credentials &amp; <em>Continuing</em> Education.</h1>
+    <p class="page-lede reveal" data-d="2">
+      a Working List of Certifications, Workshops, Fellowships, and Short Courses Across
+      Water, Semiconductors, Climate, Materials, Manufacturing, AI, Ip &amp; Sustainability.
+    </p>
+  </div>
+
+  <div class="cert-wrap">
+
+    <!-- ─── extended programmes ───────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="green">
+        <div class="cat-num">§ 01</div>
+        <h2>Extended-Duration Programmes</h2>
+        <div class="cat-count">13 programmes</div>
+      </div>
+      <div class="cert-list">
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">India Semiconductor Workforce Development Program (ISWDP) — Level 1 <span class="cert-badge">96%</span></div>
+            <div class="cert-time">feb 2026</div>
+          </div>
+          <div class="cert-org">IISc Bengaluru · Synopsys &amp; Samsung Semiconductor</div>
+          <p class="cert-desc">Device Technology, TCAD Simulation, Semiconductor Design Workflows. Multi-Week Structured Programme; 75.75 Percentile.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">India Semiconductor Workforce Development Program (ISWDP) — Level 2 <span class="cert-badge">82%</span></div>
+            <div class="cert-time">mar 2026</div>
+          </div>
+          <div class="cert-org">IISc Bengaluru · Synopsys &amp; Samsung Semiconductor</div>
+          <p class="cert-desc">Advanced Device Simulation, Modeling, Meshing Strategies, and Real-Time Analysis.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">CeNSE Winter School on Semiconductor Technology <span class="cert-badge">distinction</span></div>
+            <div class="cert-time">dec 2025</div>
+          </div>
+          <div class="cert-org">IISc Bengaluru · Two-Week Winter School</div>
+          <p class="cert-desc">Semiconductor Devices, Fabrication Processes, Emerging Technologies. Certificate of Distinction (&gt;75%).</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Foundation Program on Nano Science &amp; Technology (NSQF Level 6) <span class="cert-badge">70%</span></div>
+            <div class="cert-time">mar 2026</div>
+          </div>
+          <div class="cert-org">ESSCI with IISc Bengaluru</div>
+          <p class="cert-desc">Nanoscience Fundamentals, Semiconductor Basics, Electronics Applications. NSQF-Certified.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">A Hybrid Course on Water Quality — an Approach to People's Water Data</div>
+            <div class="cert-time">jan – may 2025</div>
+          </div>
+          <div class="cert-org">IIT Madras · Tel Aviv University · KMCH Research Foundation</div>
+          <p class="cert-desc">Water Quality Assessment, Data-Driven Analysis, Sustainable Management. Five-Month Hybrid Course.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Technology-Based Entrepreneurship Development Programme (TEDP)</div>
+            <div class="cert-time">nov 2025 – jan 2026</div>
+          </div>
+          <div class="cert-org">TERI New Delhi · Sponsored by DST, Govt. Of India</div>
+          <p class="cert-desc">Sustainable Technology Innovation, Entrepreneurship, Commercialization of Research Solutions. Three-Month Programme.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">DEF–Space Winter Internship (Amrit Kaal Initiative)</div>
+            <div class="cert-time">dec 2025 – jan 2026</div>
+          </div>
+          <div class="cert-org">Bharat Space Education Research Centre · ISRO &amp; Skill India</div>
+          <p class="cert-desc">STEM-Based Innovation, Space Technology Applications, Grassroots Tech Development Aligned with Viksit Bharat @2047. Two-Month Internship.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">CSIR Summer Research Training Program (CSIR-SRTP 2020)</div>
+            <div class="cert-time">summer 2020</div>
+          </div>
+          <div class="cert-org">CSIR-NEIST Jorhat · Two-Month Research Training</div>
+          <p class="cert-desc">Project Work, Scientific Assignments, and Expert Mentor Evaluation.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Introduction to Biorisk Management</div>
+            <div class="cert-time">oct 2020</div>
+          </div>
+          <div class="cert-org">Universiti Malaysia Sabah · Commonwealth of Learning, Canada</div>
+          <p class="cert-desc">Biosafety, Risk Assessment, Laboratory Management. Five-Week Online.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Geospatial Applications for Disaster Risk Management — Advanced (Track 2)</div>
+            <div class="cert-time">2020</div>
+          </div>
+          <div class="cert-org">IIRS ISRO · CSSTEAP · UN-Spider</div>
+          <p class="cert-desc">Remote Sensing, Gis, and Disaster Management Strategies. Multi-Week Advanced Track.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Remote Sensing in Crop Monitoring &amp; Assessment (WGCAPD Webinar Series)</div>
+            <div class="cert-time">may – jun 2020</div>
+          </div>
+          <div class="cert-org">IIRS, ISRO</div>
+          <p class="cert-desc">Satellite Data Applications for Agriculture and Environmental Monitoring.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">FDP — ICT Tools for Teaching, Learning Process and Institute</div>
+            <div class="cert-time">2-week fdp</div>
+          </div>
+          <div class="cert-org">E&amp;ict Academies · NIT Patna, MNIT Jaipur, IIT Guwahati &amp; IIT Roorkee · MeitY</div>
+          <p class="cert-desc">Digital Pedagogy and Institutional Development.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Climate Change</div>
+            <div class="cert-time">multi-week</div>
+          </div>
+          <div class="cert-org">Indian School of Business (ISB) — Bharti Institute of Public Policy</div>
+          <p class="cert-desc">Climate Science, Mitigation Strategies, Policy Frameworks.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── energy & power systems ───────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="amber">
+        <div class="cat-num">§ 02</div>
+        <h2>Energy, Power Systems &amp; Renewables</h2>
+        <div class="cat-count">8 short courses</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Operation &amp; Control of Next Generation Restructured Low Carbon Power System</div><div class="cert-time">sep 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">Low-Carbon Power Systems and Renewable Integration.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Smart Grid: Operation &amp; Planning with Renewable Energy Sources and FACTS (SGOPRES-2020)</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Kurukshetra · TEQIP-Iii</div><p class="cert-desc">Smart Grid Technologies and Renewable Energy Integration.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Recent Advances in Renewable Energy Technologies for Sustainable Development</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Andhra Pradesh</div><p class="cert-desc">Renewable Energy Systems and Sustainability Applications.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Catalysis &amp; Photocatalysis for Clean Energy (CPCE 2020)</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Jamshedpur</div><p class="cert-desc">Clean Energy Technologies and Catalytic Processes.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">AICTE ATAL FDP — Energy Engineering</div><div class="cert-time">2020</div></div><div class="cert-org">AICTE at Nerist</div><p class="cert-desc">Fundamentals and Applications of Energy Engineering.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">AICTE ATAL FDP — Green Technology &amp; Sustainability Engineering</div><div class="cert-time">oct 2020</div></div><div class="cert-org">AICTE at Punjab Engineering College, Chandigarh</div><p class="cert-desc">Sustainable Engineering Practices and Green Technologies.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Advances in Engine Combustion &amp; Emission Diagnostics</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Andhra Pradesh</div><p class="cert-desc">Combustion Technologies and Emission Control.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">The Renewable Energy Landscape in India (National Webinar)</div><div class="cert-time">2020</div></div><div class="cert-org">Centurion University of Technology &amp; Management, Bhubaneswar</div><p class="cert-desc">Renewable Energy Trends, Policy Outlook, India's Clean Energy Transition.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── climate, esg ────────────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="blue">
+        <div class="cat-num">§ 03</div>
+        <h2>Climate, ESG &amp; Sustainability Reporting</h2>
+        <div class="cat-count">5 certifications</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Understanding the Recommendations of the TCFD</div><div class="cert-time">2025</div></div><div class="cert-org">TCFD Knowledge Hub · CDP / CSDB</div><p class="cert-desc">Global Climate-Financial Disclosure Standards.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Governance of Climate-Related Risks &amp; Opportunities</div><div class="cert-time">2025</div></div><div class="cert-org">TCFD Knowledge Hub · CDP / CSDB</div><p class="cert-desc">Corporate Climate Governance Frameworks.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">ESG &amp; Climate-Related Reporting</div><div class="cert-time">2025</div></div><div class="cert-org">TCFD Knowledge Hub · CDP / CSDB</div><p class="cert-desc">Sustainability Reporting and ESG Integration.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Water-Related Disclosure — Business Impacts, Risks &amp; Opportunities</div><div class="cert-time">2025</div></div><div class="cert-org">TCFD Knowledge Hub · CDP / CSDB</div><p class="cert-desc">Corporate Water Risk Reporting.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Introduction to Climate-Related Disclosures: Starting the Climate Journey</div><div class="cert-time">2025</div></div><div class="cert-org">TCFD Knowledge Hub · CDP / CSDB</div><p class="cert-desc">Climate Reporting Fundamentals.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── water & environment ─────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="green">
+        <div class="cat-num">§ 04</div>
+        <h2>Water, Environment &amp; Resource Management</h2>
+        <div class="cat-count">7 courses</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Sustainable Concrete Construction — Issues &amp; Challenges</div><div class="cert-time">oct 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">Sustainable Materials, Construction Practices, Environmental Impacts.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">4Th Int'l Workshop on Technologies for Low-Carbon &amp; Lean Construction (TLC2)</div><div class="cert-time">jan 2025</div></div><div class="cert-org">IIT Madras</div><p class="cert-desc">Sustainable Construction Practices and Carbon Reduction Strategies.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Climate Change Impact on Water Resources Systems (CCIWRS 2020)</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Silchar</div><p class="cert-desc">Climate Impacts on Water Systems and Adaptation.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Microplastics 2020 International Virtual Conference</div><div class="cert-time">2020</div></div><div class="cert-org">Centre for Nanobiotechnology (CNBT), VIT</div><p class="cert-desc">Microplastic Pollution, Environmental Impact, Emerging Research Directions.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Analytical Instrumentation for Environmental Inorganic Contaminants</div><div class="cert-time">2020</div></div><div class="cert-org">CSIR-NEERI, Nagpur</div><p class="cert-desc">Environmental Analysis Methods.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Sustainable Rural Development — Organic Farming &amp; Water Purification</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Warangal · Unnat Bharat Abhiyan</div><p class="cert-desc">Rural Sustainability Frameworks.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">An Approach for Water Conservation &amp; Management for Sustainability</div><div class="cert-time">2020</div></div><div class="cert-org">SVNIT, Surat</div><p class="cert-desc">Water Conservation Strategies.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── geospatial & disaster ──────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="magenta">
+        <div class="cat-num">§ 05</div>
+        <h2>Geospatial &amp; Disaster Risk Management</h2>
+        <div class="cat-count">2 programmes</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">National Training Programme — Disaster Risk, Vulnerability Assessment &amp; Management</div><div class="cert-time">2020</div></div><div class="cert-org">NIDM · Delhi Technological University</div><p class="cert-desc">Disaster Management Strategies and Risk Assessment.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">FDP — QGIS (5-Day)</div><div class="cert-time">2020</div></div><div class="cert-org">Pragati Engineering College · IIT Bombay (Spoken Tutorial, MHRD)</div><p class="cert-desc">Geospatial Tools and Engineering Applications.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── semiconductor & nano short ─────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="blue">
+        <div class="cat-num">§ 06</div>
+        <h2>Semiconductor &amp; Nano (Short Format)</h2>
+        <div class="cat-count">1 workshop</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Foundational Workshop on Semiconductor Manufacturing</div><div class="cert-time">aug 2025</div></div><div class="cert-org">CeNSE, IISc Bengaluru</div><p class="cert-desc">Fabrication Processes, Cleanroom Practices, Manufacturing Technologies.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── materials ───────────────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="amber">
+        <div class="cat-num">§ 07</div>
+        <h2>Materials Science &amp; Characterization</h2>
+        <div class="cat-count">6 courses</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Material Characterization Techniques</div><div class="cert-time">aug 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">XRD, SEM, TEM, Spectroscopic Methods.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Computational &amp; Experimental Studies on Failure of Materials</div><div class="cert-time">sep 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">Material Behavior and Failure Mechanisms.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Future Scope in Engineering Materials &amp; Tribology (FSEMT-2020)</div><div class="cert-time">sep 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">Advanced Materials and Tribological Systems.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">FDP — Recent Advances in Material Characterization</div><div class="cert-time">2020</div></div><div class="cert-org">NITTTR Chandigarh</div><p class="cert-desc">Advanced Characterization Techniques.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Advanced Materials for Structural Applications (Qip)</div><div class="cert-time">2020</div></div><div class="cert-org">IIT Indore</div><p class="cert-desc">Advanced Structural Materials.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Experimental &amp; Computational Tools for Materials Research (ECTMR 2020)</div><div class="cert-time">2020</div></div><div class="cert-org">PDPM IIITDM Jabalpur · Central University of Rajasthan</div><p class="cert-desc">Advanced Research Techniques.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── manufacturing ──────────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="green">
+        <div class="cat-num">§ 08</div>
+        <h2>Manufacturing &amp; Industrial Engineering</h2>
+        <div class="cat-count">5 courses</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Hybrid Manufacturing Processes: Opportunities &amp; Challenges</div><div class="cert-time">jul 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">Advanced Manufacturing Techniques and Process Integration.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">AICTE ATAL FDP — 3D Printing &amp; Design</div><div class="cert-time">2020</div></div><div class="cert-org">AICTE at IIT Ropar</div><p class="cert-desc">Additive Manufacturing Technologies.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Innovation &amp; Research in Welding, Joining and Cutting Technology</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Silchar</div><p class="cert-desc">Modern Joining and Cutting Technologies.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Reliability, Maintainability &amp; Quality Issues in Process Industries</div><div class="cert-time">aug 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">Process Optimization and Quality Management.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Modeling Approach in Micro-Machining Processes</div><div class="cert-time">2020</div></div><div class="cert-org">PDPU Gandhinagar</div><p class="cert-desc">Modeling Techniques in Precision Manufacturing.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── AI / computing ─────────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="magenta">
+        <div class="cat-num">§ 09</div>
+        <h2>AI, Computing &amp; Cybersecurity</h2>
+        <div class="cat-count">4 courses</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Soft Computing Techniques &amp; Its Applications</div><div class="cert-time">aug – sep 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">Neural Networks, Fuzzy Logic, Evolutionary Algorithms.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Cloud of Things: Theoretical &amp; Practical Implications</div><div class="cert-time">aug 2020</div></div><div class="cert-org">NIT Jalandhar · TEQIP-Iii</div><p class="cert-desc">IoT Integration with Cloud Computing.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Security &amp; Privacy Challenges in Computing Paradigms (SPCCP-2020)</div><div class="cert-time">sep 2020</div></div><div class="cert-org">NIT Jalandhar</div><p class="cert-desc">Cybersecurity and Data Protection.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">FDP — AI, ML, IoT &amp; Big Data Applications in Power Electronics (IEEE)</div><div class="cert-time">2020</div></div><div class="cert-org">GRIET Hyderabad</div><p class="cert-desc">Digital Technologies in Engineering Systems.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── bio & life sciences ────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="green">
+        <div class="cat-num">§ 10</div>
+        <h2>Biotechnology &amp; Life Sciences</h2>
+        <div class="cat-count">1 course</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Artificial Intelligence in Drug Discovery</div><div class="cert-time">2020</div></div><div class="cert-org">CSIR-NEIST, Jorhat</div><p class="cert-desc">AI Applications in Pharmaceutical Research.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── IP & entrepreneurship ─────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="amber">
+        <div class="cat-num">§ 11</div>
+        <h2>Intellectual Property &amp; Entrepreneurship</h2>
+        <div class="cat-count">3 courses</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">General Course on Intellectual Property</div><div class="cert-time">2020</div></div><div class="cert-org">WIPO Academy</div><p class="cert-desc">Global Ip Fundamentals and Frameworks.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">IPR &amp; Entrepreneurship Development (IPRED-2020)</div><div class="cert-time">2020</div></div><div class="cert-org">NIT Silchar · TEQIP-Iii</div><p class="cert-desc">Intellectual Property Rights and Entrepreneurship Development.</p></div>
+        <div class="cert"><div class="cert-row"><div class="cert-title">Standards-Driven Research &amp; Innovation in India</div><div class="cert-time">2020</div></div><div class="cert-org">TSDSI · IIT Bhilai</div><p class="cert-desc">Standards-Based Research Frameworks.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── agriculture ────────────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="blue">
+        <div class="cat-num">§ 12</div>
+        <h2>Agriculture &amp; Allied Sciences</h2>
+        <div class="cat-count">1 programme</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert"><div class="cert-row"><div class="cert-title">Agripreneurship Development — Soil Testing &amp; Water Quality Assessment</div><div class="cert-time">2020</div></div><div class="cert-org">ICAR–IARI, New Delhi (PUSA)</div><p class="cert-desc">Soil Analysis, Water Quality Monitoring, Agricultural Sustainability.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── un / international ─────────────────────────────── -->
+    <section class="cert-cat reveal">
+      <div class="cert-cat-head" data-accent="magenta">
+        <div class="cat-num">§ 13</div>
+        <h2>United Nations &amp; International Climate</h2>
+        <div class="cat-count">4 courses · May 2026</div>
+      </div>
+      <div class="cert-list">
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">An Introduction to Climate Change and Human Rights</div>
+            <div class="cert-time">12 May 2026</div>
+          </div>
+          <div class="cert-org">UN Climate Change (UNFCCC) · UN Human Rights Office (OHCHR) · GIZ</div>
+          <p class="cert-desc">Intersection of Climate Policy and Human-Rights Obligations — Duties of States, Vulnerable Communities, and a Rights-Based Approach to Climate Action.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">How to Report Emissions Under the Convention on Long-Range Transboundary Air Pollution</div>
+            <div class="cert-time">12 May 2026</div>
+          </div>
+          <div class="cert-org">UN Economic Commission for Europe (UNECE)</div>
+          <p class="cert-desc">Reporting Protocols, Inventory Methodologies, and Submission Workflow for Transboundary Air-Pollutant Emissions.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Convention on Long-Range Transboundary Air Pollution</div>
+            <div class="cert-time">12 May 2026</div>
+          </div>
+          <div class="cert-org">UN Economic Commission for Europe (UNECE)</div>
+          <p class="cert-desc">History, Scope, and Governance of the CLRTAP Framework; Protocols on Heavy Metals, Persistent Organic Pollutants, and Acidification.</p>
+        </div>
+
+        <div class="cert">
+          <div class="cert-row">
+            <div class="cert-title">Net Zero 101: What, Why and How</div>
+            <div class="cert-time">11 May 2026</div>
+          </div>
+          <div class="cert-org">UN University — Institute for the Advanced Study of Sustainability (UNU-IAS)</div>
+          <p class="cert-desc">Foundational Concepts in Net-Zero Strategy: Science Basis, Corporate Commitments, Pathways, and Credible Accountability.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+
+
+</body></html>

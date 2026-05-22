@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — Dr. Sunil Duhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .gal-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+
+  .gal-masonry {
+    column-count: 3;
+    column-gap: 16px;
+  }
+  @media (max-width: 880px) { .gal-masonry { column-count: 2; } }
+  @media (max-width: 540px) { .gal-masonry { column-count: 1; } }
+
+  .gimg {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-elev);
+    cursor: zoom-in;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .35s;
+    position: relative;
+    display: block;
+  }
+  .gimg:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 30px -14px color-mix(in oklch, var(--accent) 30%, transparent);
+  }
+  .gimg img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .35s;
+  }
+  .gimg:hover img { transform: scale(1.03); filter: saturate(1.08); }
+  .gimg .cap {
+    padding: 10px 12px;
+    font-size: 11px;
+    color: var(--fg-soft);
+    display: flex; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    gap: 10px;
+  }
+  .gimg .cap em { color: var(--muted); font-style: normal; }
+
+  /* filter */
+  .gal-filter {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 12px 0 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  /* lightbox */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: color-mix(in oklch, var(--bg) 92%, transparent);
+    backdrop-filter: blur(24px);
+    z-index: 1000;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 4vh 4vw;
+  }
+  .lightbox.show { display: flex; animation: lbIn .3s ease both; }
+  @keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+  .lb-img {
+    max-width: 92vw;
+    max-height: 86vh;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 30px 80px -20px color-mix(in oklch, var(--fg) 35%, transparent);
+    object-fit: contain;
+  }
+  .lb-close {
+    position: absolute; top: 20px; right: 24px;
+    font-size: 12px; color: var(--fg-soft);
+    padding: 8px 14px;
+    border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg-elev);
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .lb-cap {
+    position: absolute; bottom: 20px; left: 24px;
+    font-size: 12px; color: var(--fg-soft);
+    background: var(--bg-elev);
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    max-width: calc(100% - 48px);
+  }
+</style>
+</head>
+<body data-page="gallery">
+
+<main data-accent="magenta">
+
+  <div class="page-head">
+    <div class="eyebrow reveal">field · livelihood · training · landscapes</div>
+    <h1 class="page-title reveal" data-d="1">Visual <em>Field Notes</em>.</h1>
+    <p class="page-lede reveal" data-d="2">Photographs from village field visits across Rajasthan, livelihood incubation with traditional potters, awareness sessions with rural women, and quieter landscapes captured between deployments.</p>
+  </div>
+
+  <div class="gal-wrap">
+    <div class="gal-filter reveal">
+      <button class="filter-chip on" data-gf="all">All</button>
+      <button class="filter-chip" data-gf="field">Field Visits</button>
+      <button class="filter-chip" data-gf="training">Training &amp; Awareness</button>
+      <button class="filter-chip" data-gf="livelihood">Livelihood &amp; Pottery</button>
+      <button class="filter-chip" data-gf="landscape">Landscapes</button>
+    </div>
+
+    <div class="gal-masonry" id="gal">
+
+      <a class="gimg" data-tags="field" data-cap="Pali District, 2025 · Filter at the heart of a kitchen garden" data-full="filter-in-greens.jpeg" href="#">
+        <img src="filter-in-greens.jpeg" alt="Ceramic filter installed in a kitchen garden, surrounded by greens" loading="lazy">
+        <div class="cap"><span>Pali District, 2025</span><em>Filter in greens</em></div>
+      </a>
+
+      <a class="gimg" data-tags="livelihood training" data-cap="Village potter demonstrating wheel-throwing — livelihood incubation visit, 2025" data-full="potter-workshop.jpeg" href="#">
+        <img src="potter-workshop.jpeg" alt="Village potter demonstrating wheel-throwing while community watches" loading="lazy">
+        <div class="cap"><span>Potter's Workshop, 2025</span><em>Livelihood incubation</em></div>
+      </a>
+
+      <a class="gimg" data-tags="training" data-cap="Awareness session with the village women's collective — water quality & filter handling" data-full="women-training-1.jpeg" href="#">
+        <img src="women-training-1.jpeg" alt="Awareness session with rural women gathered outdoors" loading="lazy">
+        <div class="cap"><span>Women's Collective, 2025</span><em>Training session</em></div>
+      </a>
+
+      <a class="gimg" data-tags="training" data-cap="Open-ground demonstration at the panchayat — outreach by CETSD, IIT Jodhpur" data-full="women-training-2.jpeg" href="#">
+        <img src="women-training-2.jpeg" alt="Open ground demonstration session with rural women audience" loading="lazy">
+        <div class="cap"><span>Panchayat Ground, 2025</span><em>Public demonstration</em></div>
+      </a>
+
+      <a class="gimg" data-tags="field" data-cap="Field team at dusk — overlooking Jodhpur's rocky outcrops at sunset" data-full="sunset-fieldteam.jpeg" href="#">
+        <img src="sunset-fieldteam.jpeg" alt="Field team standing on rock outcrop watching sunset" loading="lazy">
+        <div class="cap"><span>Jodhpur, 2025</span><em>Field team at dusk</em></div>
+      </a>
+
+      <a class="gimg" data-tags="livelihood" data-cap="Traditional updraft kiln firing — local clay vessels being baked overnight" data-full="kiln-firing.jpeg" href="#">
+        <img src="kiln-firing.jpeg" alt="Traditional updraft kiln firing with open flames" loading="lazy">
+        <div class="cap"><span>Local Kiln, 2025</span><em>Updraft firing</em></div>
+      </a>
+
+      <a class="gimg" data-tags="livelihood" data-cap="Inside the kiln chamber — clay vessels stacked for the next firing cycle" data-full="kiln-inside.jpeg" href="#">
+        <img src="kiln-inside.jpeg" alt="Inside view of the kiln chamber, stacked with clay vessels" loading="lazy">
+        <div class="cap"><span>Kiln Chamber, 2025</span><em>Pre-firing stack</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="Mountain mist with rising smoke from a controlled burn — Western Ghats" data-full="mountains-mist.jpeg" href="#">
+        <img src="mountains-mist.jpeg" alt="Mountains with mist and a plume of smoke against blue sky" loading="lazy">
+        <div class="cap"><span>Western Ghats</span><em>Mist &amp; smoke</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="Layered ridges fading into haze — Karnataka, between fieldwork" data-full="mountains-far.jpeg" href="#">
+        <img src="mountains-far.jpeg" alt="Layered mountain ridges fading into hazy distance" loading="lazy">
+        <div class="cap"><span>Karnataka, 2025</span><em>Layered ridges</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="Sunset over a village skyline — Madhya Pradesh field tour, 2025" data-full="sunset-hills.jpeg" href="#">
+        <img src="sunset-hills.jpeg" alt="Sunset behind hills, with a village in the foreground" loading="lazy">
+        <div class="cap"><span>Madhya Pradesh, 2025</span><em>Village sunset</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="Dawn over a reservoir — mirror reflection of trees and silhouetted hills" data-full="lake-reflection-1.jpeg" href="#">
+        <img src="lake-reflection-1.jpeg" alt="Dawn over a reservoir with tree reflections" loading="lazy">
+        <div class="cap"><span>Dawn Reservoir</span><em>Mirror reflections</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="Another angle of the same reservoir — softer light, lone tree on the shore" data-full="lake-reflection-2.jpeg" href="#">
+        <img src="lake-reflection-2.jpeg" alt="Soft morning light over reservoir with reflections of trees and hills" loading="lazy">
+        <div class="cap"><span>Reservoir, 2025</span><em>Soft morning</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="Sunrise reflected over a small village pond — Narmada Samagra field tour" data-full="sunset-lake.jpeg" href="#">
+        <img src="sunset-lake.jpeg" alt="Sun reflected over a small pond with hills in background" loading="lazy">
+        <div class="cap"><span>Narmada Region, 2025</span><em>Sunrise reflections</em></div>
+      </a>
+
+      <a class="gimg" data-tags="field landscape" data-cap="Water meets bare earth at the reservoir edge — water-level assessment site" data-full="water-mountain.jpeg" href="#">
+        <img src="water-mountain.jpeg" alt="Reservoir water meeting bare brown earth at the shoreline" loading="lazy">
+        <div class="cap"><span>Reservoir Shore, 2025</span><em>Water-level survey</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="Lone tree on a dry hillside — pre-monsoon parch in central India" data-full="lone-tree-1.jpeg" href="#">
+        <img src="lone-tree-1.jpeg" alt="A bare lone tree on a dry hillside under blue sky" loading="lazy">
+        <div class="cap"><span>Central India, 2025</span><em>Pre-monsoon</em></div>
+      </a>
+
+      <a class="gimg" data-tags="landscape" data-cap="A second tree on the same ridge — quiet contrast study" data-full="lone-tree-2.jpeg" href="#">
+        <img src="lone-tree-2.jpeg" alt="Two trees on a dry ridge under wide blue sky" loading="lazy">
+        <div class="cap"><span>Ridge Line, 2025</span><em>Solitude</em></div>
+      </a>
+
+      <a class="gimg" data-tags="field landscape" data-cap="A bamboo hut beside a shrinking reservoir — pre-monsoon documentation" data-full="dry-hut-lake.jpeg" href="#">
+        <img src="dry-hut-lake.jpeg" alt="Bamboo hut beside a shrinking reservoir under blue sky" loading="lazy">
+        <div class="cap"><span>Field Site, 2025</span><em>Hut by the water</em></div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="lightbox" id="lb">
+    <button class="lb-close" id="lbClose">Esc · close</button>
+    <img class="lb-img" id="lbImg" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+</main>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+<script>
+  (function() {
+    // filter
+    const chips = document.querySelectorAll('.gal-filter .filter-chip');
+    const items = document.querySelectorAll('.gimg');
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('on'));
+      c.classList.add('on');
+      const f = c.dataset.gf;
+      items.forEach(it => {
+        const tags = (it.dataset.tags || '').split(' ');
+        it.style.display = (f === 'all' || tags.includes(f)) ? '' : 'none';
+      });
+    }));
+
+    // lightbox
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    const lbClose = document.getElementById('lbClose');
+
+    items.forEach(it => it.addEventListener('click', e => {
+      e.preventDefault();
+      lbImg.src = it.dataset.full || it.querySelector('img').src;
+      lbCap.textContent = it.dataset.cap || '';
+      lb.classList.add('show');
+    }));
+    function close() { lb.classList.remove('show'); }
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body></html>

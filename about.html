@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Dr. Sunil Duhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .about-grid { display: grid; grid-template-columns: 1fr 380px; gap: 60px;
+    max-width: var(--maxw); margin: 0 auto; padding: 20px var(--pad) 0; }
+  @media (max-width: 880px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .about-prose p { font-size: 16px; line-height: 1.7; color: var(--fg); margin: 0 0 22px; }
+  .about-prose p:first-of-type::first-letter { font-size: 56px; float: left;
+    line-height: .9; margin: 6px 10px 0 0; color: var(--accent); font-weight: 700; }
+  .about-prose a { color: var(--accent); border-bottom: 1px dashed currentColor; }
+  .about-prose h3 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin: 40px 0 16px; font-weight: 500; }
+  .side-card { border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg-elev); overflow: hidden;
+    position: sticky; top: 80px; height: max-content; }
+  .side-portrait { aspect-ratio: 1/1; background: repeating-linear-gradient(135deg,
+      color-mix(in oklch, var(--accent) 18%, var(--bg-sunk)) 0 16px,
+      var(--bg-sunk) 16px 32px); position: relative; }
+  .side-portrait::after { content: "portrait · 1:1"; position: absolute;
+    inset: auto auto 12px 12px; font-size: 10px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--fg-soft);
+    background: color-mix(in oklch, var(--bg-elev) 90%, transparent);
+    padding: 4px 8px; border-radius: 3px; border: 1px solid var(--border); }
+  .side-meta { padding: 20px; }
+  .side-meta dl { margin: 0; display: grid; gap: 10px; }
+  .side-meta div { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; }
+  .side-meta dt { color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .side-meta dd { margin: 0; color: var(--fg); text-align: right; }
+  .vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  @media (max-width: 760px) { .vals { grid-template-columns: 1fr; } }
+  .val { padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); }
+  .val .num { font-size: 11px; letter-spacing: .12em; color: var(--accent); margin-bottom: 8px; }
+  .val h4 { margin: 0 0 6px; font-size: 15px; letter-spacing: -0.01em; }
+  .val p { margin: 0; color: var(--fg-soft); font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body data-page="about">
+
+<main data-accent="amber">
+  <div class="page-head">
+    <div class="eyebrow reveal">about · since 2019</div>
+    <h1 class="page-title reveal" data-d="1">I Build <em>Filters</em> That Fit a Village.</h1>
+    <p class="page-lede reveal" data-d="2">An Honest Answer to "So What Does a PhD in Ceramic Water Filters Actually Do?"</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-prose reveal" data-d="1">
+      <p>I'm a Research-Focused Engineer with Hands-on Experience Developing Ceramic Water Filters and Ceramic Membranes for Decentralised, Open-Source Purification Systems. The Work Spans Lab-Scale Design Through to Field-Ready Prototypes — Durability, Eco-Friendly Materials, and Reliable Performance in Both Rural and Industrial Settings.</p>
+
+      <p>I Completed My PhD at <a href="https://iitj.ac.in/" target="_blank" rel="noopener">IIT Jodhpur</a> in 2025, Analysing Clay and Plant Materials for the Local Manufacture of Gravity-Based Ceramic Filters at Different Geographic Locations Near the Thar Desert. Before That I Did My M.tech and B.tech at UIET, MDU Rohtak.</p>
+
+      <p>I'm Currently a <strong>Field Engineer</strong> on the <em>KISEM-IIT J Spoke</em> (Kotak-IITM Save Energy Mission), Project No. S/KISEM/DF/20250154, at IIT Jodhpur — Working on Field-Level Energy Efficiency, Community Outreach, and Technical Reporting.</p>
+
+      <p>Before This, From September 2024 I Served as a Project Associate at the <strong>Science, Technology &amp; Innovation Hub</strong> at IIT Jodhpur's Centre of Excellence in Technology for Sustainable Development (CETSD), Bridging Lab Innovations and Rural Communities Across Jaisalmer, Jodhpur, Nagaur, Barmer, and Bikaner Districts.</p>
+
+      <h3>Research Focus</h3>
+      <p>Wastewater Treatment · Natural Composites · Clay Ceramic · Ceramic Water Filters · Ceramic Membranes · Natural-Based Non-Wetting Surfaces · Subsurface Irrigation · Hydroponics · Polymer and Ceramic Coatings.</p>
+
+      <h3>Experimental Tools</h3>
+      <p>SEM-EDS, BET, Micro-Ct, TGA, DSC, FT-IR, FESEM, XRD, TEM, EDX, UV-Vis Spectrophotometry, Raman, Contact Angle, Microhardness, Mechanical Workshop Machinery, Tree-Based Predictive Models (CART), Image Processing.</p>
+
+      <h3>Software</h3>
+      <p>Design of Experiments (DoE), Minitab, Origin, Ms Visio, Imagej, Solidworks, Matlab (ANN, ANFIS, Regression), Amira-Avizo, Microsoft &amp; Google Suites.</p>
+
+      <h3>Teaching</h3>
+      <p>Teaching Assistant at IIT Jodhpur (2019–2024) for Thermodynamics, Fluid Mechanics, Sustainable Waste &amp; Circular Economy, Solid Waste Management, and Probabilistic Methods in Engineering Design.</p>
+
+      <h3>Community Work</h3>
+      <p>Rupayan Sansthan &amp; Arna Jharna Museum (Jodhpur), Arpan Seva Sansthan (Jaipur), and Narmada Samagra (Mp) — Long-Running Collaborations on Sustainable Materials, Rural Livelihoods, and Watershed Conservation.</p>
+    </div>
+
+    <aside class="side-card reveal" data-d="2">
+      <div class="side-portrait"></div>
+      <div class="side-meta">
+        <dl>
+          <div><dt>Based</dt><dd>Jodhpur, in</dd></div>
+          <div><dt>Born</dt><dd>Delhi, India</dd></div>
+          <div><dt>Tz</dt><dd>Utc+5:30</dd></div>
+          <div><dt>Since</dt><dd>2019 (IITJ)</dd></div>
+          <div><dt>Fluent</dt><dd>En · Hi</dd></div>
+          <div><dt>Spanish</dt><dd>A1</dd></div>
+          <div><dt>GATE</dt><dd>'16 · '18 · '19 · '20 · '21</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title reveal" style="margin-bottom: 6px;">Principles</h2>
+    <div class="section-num reveal" data-d="1" style="margin-bottom: 28px;">§ how i work</div>
+    <div class="vals">
+      <div class="val reveal" data-d="1">
+        <div class="num">01</div>
+        <h4>Local Materials First</h4>
+        <p>Clay from the Village Solves Problems Faster Than a Perfect Imported Recipe.</p>
+      </div>
+      <div class="val reveal" data-d="2">
+        <div class="num">02</div>
+        <h4>Characterise, Then Iterate</h4>
+        <p>SEM, XRD, FT-IR, Raman — Measure Before You Redesign.</p>
+      </div>
+      <div class="val reveal" data-d="3">
+        <div class="num">03</div>
+        <h4>Ship to the Field</h4>
+        <p>A Prototype in a Kitchen Tells You What a Lab Bench Never Can.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+
+
+</body></html>

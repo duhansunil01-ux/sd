@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Sunil Duhan — Researcher in Ceramic Water Filters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .hero { position: relative; min-height: calc(100vh - 60px); display: grid;
+    grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+    padding: 60px var(--pad) 100px; max-width: var(--maxw); margin: 0 auto; }
+  @media (max-width: 880px) { .hero { grid-template-columns: 1fr; gap: 32px; min-height: auto; padding-top: 30px; }
+    .hero-canvas-wrap { order: -1; height: 280px; } }
+  .hero-left { position: relative; z-index: 2; }
+  .meta-row { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px;
+    border: 1px solid var(--border); border-radius: 100px; background: var(--bg-elev);
+    font-size: 11px; color: var(--fg-soft); margin-bottom: 28px; }
+  .pulse { width: 8px; height: 8px; background: var(--a-green); border-radius: 50%;
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--a-green) 60%, transparent);
+    animation: pulse 2s ease-out infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--a-green) 60%, transparent); }
+    70% { box-shadow: 0 0 0 10px color-mix(in oklch, var(--a-green) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 transparent; } }
+  h1.hero-title { font-size: clamp(44px, 8vw, 92px); font-weight: 800;
+    letter-spacing: -0.045em; line-height: 0.95; margin: 0 0 28px; }
+  h1.hero-title .swap { display: inline-block; position: relative; color: var(--accent); min-width: 6ch; }
+  h1.hero-title .swap::after { content: "_"; color: var(--accent);
+    animation: blink 1s steps(1) infinite; margin-left: 2px; opacity: .7; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-bio { max-width: 56ch; font-size: clamp(15px, 1.4vw, 17px);
+    color: var(--fg-soft); line-height: 1.65; margin: 0 0 36px; }
+  .hero-bio strong { color: var(--fg); font-weight: 600; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px;
+    border-radius: 5px; font-size: 13px; border: 1px solid var(--border-strong);
+    background: var(--bg-elev); color: var(--fg); transition: all .25s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn.primary:hover { color: var(--bg); transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px var(--accent); }
+  .btn .arrow { transition: transform .3s cubic-bezier(.5,1.5,.5,1); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .social-row {
+    display: flex; gap: 10px; margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .social-row a {
+    width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--fg-soft);
+    background: var(--bg-elev);
+    transition: all .25s;
+  }
+  .social-row a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px -10px var(--accent);
+  }
+  .hero-canvas-wrap { position: relative; height: min(560px, 70vh);
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg-sunk); overflow: hidden; }
+  .hero-canvas-wrap::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 100% at 50% 50%, transparent, var(--bg-sunk) 90%);
+    pointer-events: none; z-index: 2; }
+  .hero-canvas { width: 100%; height: 100%; display: block; }
+  .canvas-corner { position: absolute; font-size: 10px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); z-index: 3; padding: 3px 7px;
+    background: color-mix(in oklch, var(--bg-elev) 80%, transparent);
+    border-radius: 3px; border: 1px solid var(--border); }
+  .canvas-corner.tl { top: 12px; left: 12px; }
+  .canvas-corner.tr { top: 12px; right: 12px; }
+  .canvas-corner.br { bottom: 12px; right: 12px; }
+  .strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--bg-elev); overflow: hidden; }
+  .strip-inner { display: flex; gap: 60px; padding: 16px 0;
+    animation: scroll 38s linear infinite; width: max-content;
+    color: var(--fg-soft); font-size: 13px; letter-spacing: .02em; }
+  .strip-inner span { display: inline-flex; align-items: center; gap: 14px; }
+  .strip-inner span::after { content: "◆"; color: var(--accent); font-size: 9px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  section.section { padding: 80px var(--pad); max-width: var(--maxw); margin: 0 auto; }
+  .section-head { display: flex; justify-content: space-between; align-items: end;
+    gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .section-title { font-size: clamp(28px, 4vw, 44px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1; margin: 0; }
+  .section-num { font-size: 11px; color: var(--muted);
+    letter-spacing: .12em; text-transform: uppercase; }
+  .now-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .now-grid { grid-template-columns: 1fr; } }
+  .now-card { border: 1px solid var(--border); border-radius: 8px; padding: 20px;
+    background: var(--bg-elev); transition: transform .3s, border-color .3s;
+    position: relative; overflow: hidden; }
+  .now-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .now-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--accent); transform: scaleX(0);
+    transform-origin: left; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .now-card:hover::before { transform: none; }
+  .now-card h3 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 14px; font-weight: 500; }
+  .now-card p { margin: 0; color: var(--fg); font-size: 14px; line-height: 1.55; }
+  .now-card .meta { color: var(--fg-soft); font-size: 12px; margin-top: 8px; }
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .feat-grid { grid-template-columns: 1fr; } }
+  .feat-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: var(--bg-elev); display: block;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .4s; }
+  .feat-card:hover { transform: translateY(-4px); border-color: var(--accent);
+    box-shadow: 0 20px 50px -20px color-mix(in oklch, var(--accent) 30%, transparent); }
+  .feat-thumb { aspect-ratio: 16/10; background:
+    repeating-linear-gradient(45deg,
+      color-mix(in oklch, var(--accent) 14%, var(--bg-sunk)) 0 14px,
+      var(--bg-sunk) 14px 28px); position: relative; overflow: hidden; }
+  .feat-thumb::after { content: attr(data-label); position: absolute;
+    inset: auto 0 0 0; padding: 8px 14px; font-size: 10px;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--fg-soft);
+    background: color-mix(in oklch, var(--bg-elev) 90%, transparent);
+    backdrop-filter: blur(8px); border-top: 1px solid var(--border); width: 100%; }
+  .feat-body { padding: 22px 22px 24px; }
+  .feat-meta { display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; font-size: 11px; color: var(--muted);
+    letter-spacing: .08em; text-transform: uppercase; }
+  .feat-card h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
+    margin: 0 0 10px; line-height: 1.15; }
+  .feat-card p { color: var(--fg-soft); margin: 0 0 18px; font-size: 13px; line-height: 1.6; }
+  .feat-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { padding: 32px 24px; border-right: 1px solid var(--border); text-align: left; }
+  .stat:last-child { border-right: 0; }
+  @media (max-width: 760px) {
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); } }
+  .stat-num { font-size: 40px; font-weight: 700; letter-spacing: -0.04em;
+    color: var(--accent); line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); }
+
+  /* ── computational toolkit ─────────────────────────── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 880px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .tools-grid { grid-template-columns: 1fr; } }
+  .tool {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    background: var(--bg-elev);
+    transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tool::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .tool:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 40px -20px color-mix(in oklch, var(--accent) 30%, transparent);
+  }
+  .tool:hover::before { transform: none; }
+  .tool-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .tool-glyph {
+    width: 38px; height: 38px;
+    border-radius: 6px;
+    display: grid; place-items: center;
+    background: color-mix(in oklch, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .tool-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    line-height: 1.2;
+  }
+  .tool-tag {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .tool p {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--fg-soft);
+    line-height: 1.6;
+  }
+  .tool-meta {
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body data-page="index">
+
+<main data-accent="blue">
+
+  <section class="hero" data-screen-label="01 Hero">
+    <div class="hero-left">
+      <div class="meta-row reveal" data-d="1">
+        <span class="pulse"></span>
+        <span>Field Engineer · KISEM-IIT J Spoke · IIT Jodhpur · Open to Collaborations</span>
+      </div>
+      <h1 class="hero-title reveal" data-d="2">
+        <span class="swap" id="swap">Filtered</span>&nbsp;water<br>
+        from&nbsp;<em>clay-based ceramic.</em>
+      </h1>
+      <p class="hero-bio reveal" data-d="3">
+        <strong>Dr. Sunil Duhan</strong> — PhD, Mechanical Engineering, IIT Jodhpur.
+        Research-Focused Engineer Working on Ceramic Water Filters, Ceramic Membranes, and Decentralised
+        Purification Systems for Rural and Industrial Use. Seven Years Between the Lab Bench and the Field.
+      </p>
+      <div class="hero-cta reveal" data-d="4">
+        <a href="writing.html" class="btn primary">view publications <span class="arrow">→</span></a>
+        <a href="contact.html" class="btn">get in touch</a>
+      </div>
+
+      <div class="social-row reveal" data-d="5">
+        <a href="https://www.linkedin.com/in/sunil%20duhan%20-335028134/" target="_blank" rel="noopener" aria-label="linkedin" title="linkedin">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-2.14-1.65-2.14-1.18 0-1.85.79-1.85 2.14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"></path></svg>
+        </a>
+        <a href="https://scholar.google.com/citations?user=sunilduhan" target="_blank" rel="noopener" aria-label="google scholar" title="google scholar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+        </a>
+        <a href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener" aria-label="orcid" title="orcid">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947-.525 0-.946-.422-.946-.947 0-.516.421-.947.946-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg>
+        </a>
+        <a href="https://www.researchgate.net/profile/Sunil-Duhan" target="_blank" rel="noopener" aria-label="researchgate" title="researchgate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0H4.414C1.977 0 0 1.977 0 4.414v15.172C0 22.023 1.977 24 4.414 24h15.172C22.023 24 24 22.023 24 19.586V4.414C24 1.977 22.023 0 19.586 0zM8.392 16.62c-2.516 0-4.555-2.039-4.555-4.555 0-2.516 2.039-4.555 4.555-4.555 1.207 0 2.34.469 3.192 1.32l-.953.953c-.598-.598-1.394-.93-2.239-.93-1.75 0-3.172 1.422-3.172 3.172s1.422 3.172 3.172 3.172c1.547 0 2.836-1.117 3.117-2.586H8.392v-1.211h4.391v.625c0 2.516-2.039 4.555-4.391 4.555zm9.578-2.797h-1.391v-2.391h-2.391v-1.39h2.39V7.66h1.391v2.382h2.39v1.39h-2.39v2.391z"></path></svg>
+        </a>
+        <a href="mailto:sunil.2@iitj.ac.in" aria-label="email" title="email">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+        </a>
+        <a href="https://wa.me/918826311505" target="_blank" rel="noopener" aria-label="whatsapp" title="whatsapp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-canvas-wrap reveal" data-d="2">
+      <span class="canvas-corner tl">~/lab/filter.live</span>
+      <span class="canvas-corner tr">60fps</span>
+      <span class="canvas-corner br">drag to disturb</span>
+      <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-inner">
+      <span>ceramic water filters</span><span>ceramic membranes</span>
+      <span>natural composites</span><span>wastewater treatment</span>
+      <span>subsurface irrigation</span><span>hydroponics</span>
+      <span>polymer &amp; ceramic coatings</span><span>sem · xrd · ft-ir</span>
+      <span>ceramic water filters</span><span>ceramic membranes</span>
+      <span>natural composites</span><span>wastewater treatment</span>
+      <span>subsurface irrigation</span><span>hydroponics</span>
+      <span>polymer &amp; ceramic coatings</span><span>sem · xrd · ft-ir</span>
+    </div>
+  </div>
+
+  <section class="section" data-accent="magenta" data-screen-label="02 Currently">
+    <div class="section-head">
+      <div>
+        <div class="section-num reveal">§ 01 — now</div>
+        <h2 class="section-title reveal" data-d="1">Currently</h2>
+      </div>
+      <a href="about.html" class="link-arrow reveal" data-d="2">more about me</a>
+    </div>
+
+    <div class="now-grid">
+      <div class="now-card reveal" data-d="1">
+        <h3>Working on</h3>
+        <p>Field Engineer on the KISEM-IIT J Spoke (Kotak-IITM Save Energy Mission), IIT Jodhpur — Translating Lab Innovations Into On-Ground Energy Solutions.</p>
+        <div class="meta">Project No. S/KISEM/DF/20250154</div>
+      </div>
+      <div class="now-card reveal" data-d="2">
+        <h3>Studying</h3>
+        <p>M.sc. Renewable Energy &amp; Environment at IGNOU — Building on the PhD in Clay Ceramic Filtration.</p>
+        <div class="meta">since aug 2025</div>
+      </div>
+      <div class="now-card reveal" data-d="3">
+        <h3>Fieldwork</h3>
+        <p>Jaisalmer · Jodhpur · Nagaur · Barmer · Bikaner — Community Demos and Capacity Building.</p>
+        <div class="meta">5 districts · ongoing</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-accent="green" data-screen-label="03 Featured work">
+    <div class="section-head">
+      <div>
+        <div class="section-num reveal">§ 02 — selected work</div>
+        <h2 class="section-title reveal" data-d="1">Featured Research</h2>
+      </div>
+      <a href="projects.html" class="link-arrow reveal" data-d="2">all projects</a>
+    </div>
+
+    <div class="feat-grid">
+      <a class="feat-card reveal" data-d="1" href="projects.html">
+        <div class="feat-thumb" data-label="sem · clay microstructure"></div>
+        <div class="feat-body">
+          <div class="feat-meta"><span>phd · 2019 — 2024</span><span>iit jodhpur</span></div>
+          <h3>Clay Ceramic Water Filters · Thar Region</h3>
+          <p>Analysis of Clay and Plant Materials for Gravity-Based Ceramic Water Filters Across Rajasthan.</p>
+          <div class="feat-tags">
+            <span class="tag accent">ceramics</span>
+            <span class="tag">filtration</span>
+            <span class="tag">field</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="feat-card reveal" data-d="2" href="projects.html">
+        <div class="feat-thumb" data-label="g-filter · fluoride removal"></div>
+        <div class="feat-body">
+          <div class="feat-meta"><span>2024 · jent vol. 13</span><span>first author</span></div>
+          <h3>Cassia Fistula G-Filters for Fluoride</h3>
+          <p>Nanoparticle-Modified Sawdust Composite Filters for Removing Fluoride from Drinking Water.</p>
+          <div class="feat-tags">
+            <span class="tag accent">composite</span>
+            <span class="tag">fluoride</span>
+            <span class="tag">nano</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="feat-card reveal" data-d="3" href="projects.html">
+        <div class="feat-thumb" data-label="potash-alum salty clay"></div>
+        <div class="feat-body">
+          <div class="feat-meta"><span>2022 · wrpt</span><span>pali district</span></div>
+          <h3>Potash-Alum Modified Clay Filters</h3>
+          <p>Comparative Water Analysis for Fluoride Removal in Pali District, Rajasthan.</p>
+          <div class="feat-tags">
+            <span class="tag accent">field</span>
+            <span class="tag">a11y</span>
+            <span class="tag">water</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="feat-card reveal" data-d="4" href="projects.html">
+        <div class="feat-thumb" data-label="3l filter · jodhpur clay"></div>
+        <div class="feat-body">
+          <div class="feat-meta"><span>2023 · dwt</span><span>co-author</span></div>
+          <h3>3-Litre Ceramic Filters · Jalore + Jodhpur</h3>
+          <p>Suitability Assessment of Clayey Soils for Affordable 3-Litre Gravity Ceramic Water Filters.</p>
+          <div class="feat-tags">
+            <span class="tag accent">ceramics</span>
+            <span class="tag">materials</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" data-accent="amber" data-screen-label="04 Computational toolkit">
+    <div class="section-head">
+      <div>
+        <div class="section-num reveal">§ 03 — Computational Toolkit</div>
+        <h2 class="section-title reveal" data-d="1">Simulation & Modelling</h2>
+      </div>
+      <div class="reveal" data-d="2" style="font-size: 12px; color: var(--fg-soft); max-width: 36ch; text-align: right;">
+        Hands-on across hydrologic, statistical and machine-learning workflows — bench experiments paired with predictive models that hold up in peer-reviewed work.
+      </div>
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool reveal" data-d="1">
+        <div class="tool-head">
+          <div class="tool-glyph">≈</div>
+          <div>
+            <div class="tool-name">HYDRUS 1D / 2D / 3D</div>
+            <div class="tool-tag">Variably-Saturated Water Flow</div>
+          </div>
+        </div>
+        <p>Used to simulate an irrigation and drainage system based on nanopore porous pipes — published in <em>Irrigation Science</em> (2026). Soil-moisture transport, boundary conditions, root-water uptake.</p>
+        <div class="tool-meta">5+ years · primary modelling tool</div>
+      </div>
+
+      <div class="tool reveal" data-d="2">
+        <div class="tool-head">
+          <div class="tool-glyph">∑</div>
+          <div>
+            <div class="tool-name">MATLAB</div>
+            <div class="tool-tag">ANN · ANFIS · Regression</div>
+          </div>
+        </div>
+        <p>Built artificial neural networks and adaptive neuro-fuzzy inference systems for predicting ceramic filter lifetime, permeability, and flux. Co-author on the DWT (2023) semi-empirical lifetime model.</p>
+        <div class="tool-meta">Toolbox: Neural Net · Optimization · Curve Fitting</div>
+      </div>
+
+      <div class="tool reveal" data-d="3">
+        <div class="tool-head">
+          <div class="tool-glyph">π</div>
+          <div>
+            <div class="tool-name">Python</div>
+            <div class="tool-tag">Data Analysis · ML · Automation</div>
+          </div>
+        </div>
+        <p>SEM image segmentation, particle-size distribution, scikit-learn classification of clay composites, and automated processing of XRD spectra. Pandas + Matplotlib + scikit-image stack.</p>
+        <div class="tool-meta">numpy · pandas · scikit-learn · OpenCV</div>
+      </div>
+
+      <div class="tool reveal" data-d="4">
+        <div class="tool-head">
+          <div class="tool-glyph">▣</div>
+          <div>
+            <div class="tool-name">Minitab</div>
+            <div class="tool-tag">Design of Experiments (DoE)</div>
+          </div>
+        </div>
+        <p>Factor screening, full-factorial and response-surface designs for optimising clay-composite recipes. Used to validate the potash-alum modified fluoride filter formulation.</p>
+        <div class="tool-meta">DoE · RSM · Taguchi · ANOVA</div>
+      </div>
+
+      <div class="tool reveal" data-d="5">
+        <div class="tool-head">
+          <div class="tool-glyph">◐</div>
+          <div>
+            <div class="tool-name">Origin</div>
+            <div class="tool-tag">Scientific Plotting</div>
+          </div>
+        </div>
+        <p>All XRD, FT-IR and TGA plots in DWT 309 and JENT 13(2) papers prepared in Origin — peak deconvolution, baseline correction, publication-grade visualisations.</p>
+        <div class="tool-meta">Peak Fit · Curve Fit · Statistics</div>
+      </div>
+
+      <div class="tool reveal" data-d="6">
+        <div class="tool-head">
+          <div class="tool-glyph">◰</div>
+          <div>
+            <div class="tool-name">Amira-Avizo + ImageJ</div>
+            <div class="tool-tag">Micro-CT & Image Processing</div>
+          </div>
+        </div>
+        <p>3D reconstruction of ceramic-filter pore networks from micro-CT slices; porosity, tortuosity and connectivity analysis. ImageJ for SEM particle metrics.</p>
+        <div class="tool-meta">3D Visualisation · Segmentation · Quantification</div>
+      </div>
+
+      <div class="tool reveal" data-d="1">
+        <div class="tool-head">
+          <div class="tool-glyph">◇</div>
+          <div>
+            <div class="tool-name">SolidWorks</div>
+            <div class="tool-tag">CAD · Prototyping</div>
+          </div>
+        </div>
+        <p>3D design of 3-litre ceramic filter housings, subsurface irrigation pipe geometries, and lab fixtures. Coupled with FEA for thermo-mechanical sanity checks.</p>
+        <div class="tool-meta">Parts · Assemblies · Drawings · Simulation</div>
+      </div>
+
+      <div class="tool reveal" data-d="2">
+        <div class="tool-head">
+          <div class="tool-glyph">▲</div>
+          <div>
+            <div class="tool-name">CART</div>
+            <div class="tool-tag">Tree-Based Predictive Models</div>
+          </div>
+        </div>
+        <p>Classification and regression trees for relating clay raw-material composition (oxide ratios, particle size, plasticity) to fired-ceramic performance (strength, flow rate, defluoridation).</p>
+        <div class="tool-meta">Multivariate · Feature Importance · Interpretable</div>
+      </div>
+
+      <div class="tool reveal" data-d="3">
+        <div class="tool-head">
+          <div class="tool-glyph">⌗</div>
+          <div>
+            <div class="tool-name">TCAD · Sentaurus</div>
+            <div class="tool-tag">Semiconductor Simulation</div>
+          </div>
+        </div>
+        <p>Device-level TCAD simulation, modelling and meshing strategies — acquired through the IISc Bengaluru ISWDP Level 1 (96%) & Level 2 (82%) programmes with Synopsys & Samsung.</p>
+        <div class="tool-meta">Synopsys · IISc Bengaluru · 2026</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad);">
+    <div class="stats">
+      <div class="stat reveal" data-d="1">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">publications</div>
+      </div>
+      <div class="stat reveal" data-d="2">
+        <div class="stat-num">5y</div>
+        <div class="stat-label">phd · iit jodhpur</div>
+      </div>
+      <div class="stat reveal" data-d="3">
+        <div class="stat-num">5</div>
+        <div class="stat-label">gate qualifications</div>
+      </div>
+      <div class="stat reveal" data-d="4">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">field visits</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+<script>
+  (function() {
+    const el = document.getElementById('swap');
+    if (!el) return;
+    const words = ['Filtered', 'Cleaner', 'Cheaper', 'Safer', 'Local', 'Durable'];
+    let i = 0, cur = words[0], target = cur, phase = 'idle', frame = 0;
+    function tick() {
+      if (phase === 'del') { cur = cur.slice(0, -1); if (!cur.length) { phase = 'type'; frame = 0; } }
+      else if (phase === 'type') { cur = target.slice(0, cur.length + 1); if (cur === target) { phase = 'idle'; frame = 0; } }
+      else { frame++; if (frame > 28) { i = (i + 1) % words.length; target = words[i]; phase = 'del'; frame = 0; } }
+      el.textContent = cur;
+      setTimeout(tick, 80);
+    }
+    tick();
+  })();
+
+  (function() {
+    const cv = document.getElementById('heroCanvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() { const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    resize();
+    new ResizeObserver(resize).observe(cv);
+    const glyphs = '·+×*◆◇○●□■△▲►◄/\\|—_=';
+    const cell = 22; const points = [];
+    function build() { points.length = 0;
+      const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        points.push({ x: x * cell + cell / 2, y: y * cell + cell / 2,
+          c: glyphs[Math.floor(Math.random() * glyphs.length)],
+          seed: Math.random() * Math.PI * 2 }); } }
+    build();
+    new ResizeObserver(build).observe(cv);
+    let mx = -1000, my = -1000;
+    cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top; });
+    cv.addEventListener('pointerleave', () => { mx = -1000; my = -1000; });
+    function getCss(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+    function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      const accent = getCss('--accent') || '#4d8cff';
+      const fg = getCss('--fg-soft');
+      ctx.font = '13px JetBrains Mono, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const time = t * 0.001;
+      for (const p of points) {
+        const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+        const influence = Math.max(0, 1 - d / 200);
+        const wave = Math.sin(time * 1.2 + p.seed + (p.x + p.y) * 0.012);
+        const intensity = Math.max(0.15, (wave + 1) / 2 * 0.5 + influence);
+        if (influence > 0.05) { ctx.fillStyle = accent; ctx.globalAlpha = Math.min(1, intensity); }
+        else { ctx.fillStyle = fg; ctx.globalAlpha = 0.15 + intensity * 0.35; }
+        ctx.fillText(p.c, p.x + dx * influence * 0.06, p.y + dy * influence * 0.06);
+      }
+      ctx.globalAlpha = 1; requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+
+
+
+</body></html>

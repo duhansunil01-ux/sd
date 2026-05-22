@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Dr. Sunil Duhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .contact-grid {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  @media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .channels { display: grid; gap: 12px; }
+  .channel {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elev);
+    color: var(--fg);
+    transition: all .25s;
+  }
+  .channel:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--fg); }
+  .channel:hover .ch-label { color: var(--accent); }
+  .channel:hover .arr { transform: translateX(4px); color: var(--accent); }
+  .ch-label {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted);
+    transition: color .25s;
+  }
+  .ch-handle { font-size: 15px; }
+  .ch-handle small { display: block; color: var(--fg-soft); font-size: 12px; margin-top: 2px; }
+  .arr { font-size: 18px; color: var(--muted); transition: all .25s; }
+
+  .form-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elev);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--a-blue), var(--a-magenta), var(--a-amber), var(--a-green));
+  }
+  .form-card h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+  .form-card > p { margin: 0 0 24px; font-size: 13px; color: var(--fg-soft); }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 13px;
+    transition: all .2s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 20%, transparent);
+  }
+  .field textarea { min-height: 110px; resize: vertical; font-family: var(--mono); }
+  .field input.error, .field textarea.error { border-color: var(--a-magenta); }
+  .field .err {
+    display: none;
+    font-size: 11px; color: var(--a-magenta);
+    margin-top: 6px;
+  }
+  .field.has-error .err { display: block; }
+
+  .topic-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  .topic-grid label {
+    display: block;
+    padding: 10px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--fg-soft);
+    cursor: pointer;
+    margin: 0;
+    transition: all .2s;
+    background: var(--bg);
+    text-transform: none; letter-spacing: 0;
+  }
+  .topic-grid input { display: none; }
+  .topic-grid input:checked + span,
+  .topic-grid label:has(input:checked) { border-color: var(--accent); color: var(--accent); background: color-mix(in oklch, var(--accent) 8%, var(--bg)); }
+
+  .submit-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 8px;
+  }
+  .submit-row small { color: var(--muted); font-size: 11px; }
+  .submit-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px;
+    border-radius: 5px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 13px;
+    border: 0;
+    transition: all .25s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--accent); }
+  .submit-btn .arrow { transition: transform .3s cubic-bezier(.5,1.5,.5,1); }
+  .submit-btn:hover .arrow { transform: translateX(4px); }
+  .submit-btn:disabled { opacity: .5; transform: none; box-shadow: none; cursor: not-allowed; }
+
+  .sent-state {
+    display: none;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .sent-state h3 { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sent-state p { color: var(--fg-soft); margin: 0 0 20px; font-size: 13px; }
+  .sent-state .check {
+    width: 56px; height: 56px;
+    margin: 0 auto 18px;
+    border: 2px solid var(--a-green);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--a-green); font-size: 26px;
+    animation: pop .5s cubic-bezier(.4,1.6,.4,1) both;
+  }
+  @keyframes pop { from { transform: scale(0); } to { transform: none; } }
+  .form-card.sent .form-inner { display: none; }
+  .form-card.sent .sent-state { display: block; }
+</style>
+</head>
+<body data-page="contact">
+
+<main data-accent="green">
+
+  <div class="page-head">
+    <div class="eyebrow reveal">say hello · usually responds within a day</div>
+    <h1 class="page-title reveal" data-d="1">Let's <em>Collaborate</em>.</h1>
+    <p class="page-lede reveal" data-d="2">Research Collaborations, Consulting on Ceramic Filters &amp; Rural Water, Teaching Invitations, or a Quick Question — it All Gets Read.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="reveal" data-d="1">
+      <h2 style="font-size: 22px; letter-spacing: -0.02em; margin: 0 0 18px;">Channels</h2>
+      <div class="channels">
+        <a class="channel" href="mailto:sunil.2@iitj.ac.in">
+          <span class="ch-label">institute</span>
+          <span class="ch-handle">Sunil.2@iitj.ac.in<small>Preferred — IIT Jodhpur</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="mailto:suniljassia2@gmail.com">
+          <span class="ch-label">personal</span>
+          <span class="ch-handle">Suniljassia2@gmail.com<small>Everything Else</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="tel:+918826311505">
+          <span class="ch-label">phone</span>
+          <span class="ch-handle">+91 8826 311 505<small>Call</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="https://wa.me/918826311505" target="_blank" rel="noopener">
+          <span class="ch-label">whatsapp</span>
+          <span class="ch-handle">+91 8826 311 505<small>Messages, Faster Than Email</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="https://www.linkedin.com/in/sunil%20duhan%20-335028134/" target="_blank" rel="noopener">
+          <span class="ch-label">linkedin</span>
+          <span class="ch-handle">Sunil Duhan<small>Professional Network</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="https://scholar.google.com/citations?user=sunilduhan" target="_blank" rel="noopener">
+          <span class="ch-label">scholar</span>
+          <span class="ch-handle">Google Scholar<small>Papers &amp; Citations</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="https://www.researchgate.net/profile/Sunil-Duhan" target="_blank" rel="noopener">
+          <span class="ch-label">researchgate</span>
+          <span class="ch-handle">Sunil Duhan<small>Research Network</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">
+          <span class="ch-label">orcid</span>
+          <span class="ch-handle">0000-0000-0000-0000<small>Publication Identifier</small></span>
+          <span class="arr">→</span>
+        </a>
+        <a class="channel" href="https://iitj.ac.in/" target="_blank" rel="noopener">
+          <span class="ch-label">address</span>
+          <span class="ch-handle">Hostel B5, Room 105<small>IIT Jodhpur, NH 62, Nagaur Road, Karwar, Rajasthan 342030</small></span>
+          <span class="arr">→</span>
+        </a>
+      </div>
+
+      <div style="margin-top: 32px; padding: 18px 20px; border: 1px dashed var(--border); border-radius: 8px; font-size: 12px; color: var(--fg-soft); line-height: 1.6;">
+        <strong style="color: var(--fg);">based:</strong> jodhpur, india · utc+5:30<br>
+        <strong style="color: var(--fg);">role:</strong> Field Engineer, KISEM-IIT J Spoke (Kotak-IITM Save Energy Mission), IIT Jodhpur<br>
+        <strong style="color: var(--fg);">open to:</strong> research collaborations &amp; consulting
+      </div>
+    </div>
+
+    <form class="form-card reveal" data-d="2" id="contactForm" novalidate="">
+      <div class="form-inner">
+        <h2>Start a Project</h2>
+        <p>A More Structured Way to Reach Out. Five Fields, Two Minutes.</p>
+
+        <div class="field" id="f-name">
+          <label for="name">your name</label>
+          <input id="name" name="name" autocomplete="name" required="">
+          <div class="err">please include your name</div>
+        </div>
+
+        <div class="field" id="f-email">
+          <label for="email">email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required="">
+          <div class="err">that doesn't look like a valid email</div>
+        </div>
+
+        <div class="field">
+          <label>topic</label>
+          <div class="topic-grid">
+            <label><input type="radio" name="topic" value="research" checked=""><span>research</span></label>
+            <label><input type="radio" name="topic" value="teaching"><span>teaching</span></label>
+            <label><input type="radio" name="topic" value="other"><span>other</span></label>
+          </div>
+        </div>
+
+        <div class="field" id="f-affil">
+          <label for="affil">affiliation</label>
+          <input id="affil" name="affil" placeholder="university, lab, organisation">
+        </div>
+
+        <div class="field" id="f-msg">
+          <label for="msg">tell me a bit more</label>
+          <textarea id="msg" name="msg" placeholder="what's the research question? timeline? do you have prior data or samples?" required=""></textarea>
+          <div class="err">a sentence or two would help</div>
+        </div>
+
+        <div class="submit-row">
+          <small>no newsletters. just replies.</small>
+          <button class="submit-btn" type="submit">send <span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <div class="sent-state">
+        <div class="check">✓</div>
+        <h3>Message Sent</h3>
+        <p>I'll Get Back to You Within a Day or Two. In the Meantime — Coffee?</p>
+        <a class="btn" href="index.html" style="display: inline-flex;">back to home</a>
+      </div>
+    </form>
+
+  </div>
+
+</main>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+<script>
+  (function() {
+    const form = document.getElementById('contactForm');
+    const fields = {
+      name: { el: form.elements.name, wrap: document.getElementById('f-name'),
+        ok: v => v.trim().length >= 2 },
+      email: { el: form.elements.email, wrap: document.getElementById('f-email'),
+        ok: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) },
+      msg: { el: form.elements.msg, wrap: document.getElementById('f-msg'),
+        ok: v => v.trim().length >= 8 },
+    };
+    Object.values(fields).forEach(f => {
+      f.el.addEventListener('input', () => {
+        if (f.wrap.classList.contains('has-error') && f.ok(f.el.value)) {
+          f.wrap.classList.remove('has-error');
+          f.el.classList.remove('error');
+        }
+      });
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let bad = false;
+      Object.values(fields).forEach(f => {
+        if (!f.ok(f.el.value)) {
+          bad = true;
+          f.wrap.classList.add('has-error');
+          f.el.classList.add('error');
+        }
+      });
+      if (bad) return;
+      const btn = form.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = 'sending<span class="arrow"> …</span>';
+      setTimeout(() => {
+        form.classList.add('sent');
+      }, 700);
+    });
+  })();
+</script>
+
+
+
+</body></html>
