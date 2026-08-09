@@ -287,31 +287,33 @@ main { position: relative; z-index: 1; }
 /* ────── custom cursor ────── */
 .cursor {
   position: fixed; top: 0; left: 0;
-  width: 10px; height: 10px;
-  background: var(--accent);
-  border-radius: 50%;
+  width: 20px; height: 20px;
   pointer-events: none;
   z-index: 9999;
-  mix-blend-mode: difference;
-  /* only size/colour transitions — never on transform (that causes lag) */
-  transition: width .2s ease, height .2s ease, background .2s ease;
   transform: translate3d(-100px, -100px, 0);
   will-change: transform;
 }
+.cursor svg { display: block; width: 100%; height: 100%; }
+.cursor path {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 1.2px;
+  transition: fill .12s ease;
+}
 .cursor-ring {
   position: fixed; top: 0; left: 0;
-  width: 32px; height: 32px;
+  width: 26px; height: 26px;
   border: 1.5px solid var(--accent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
   transform: translate3d(-100px, -100px, 0);
-  transition: width .25s ease, height .25s ease, border-color .25s ease, opacity .25s ease;
-  opacity: .55;
+  transition: width .15s ease, height .15s ease, border-color .15s ease, opacity .15s ease;
+  opacity: .5;
   will-change: transform;
 }
-.cursor.is-hover { width: 5px; height: 5px; }
-.cursor-ring.is-hover { width: 52px; height: 52px; opacity: 1; }
+.cursor.is-hover path { fill: var(--fg); }
+.cursor-ring.is-hover { width: 40px; height: 40px; opacity: .9; }
 
 @media (hover: none), (pointer: coarse) { .cursor, .cursor-ring { display: none !important; } }
 

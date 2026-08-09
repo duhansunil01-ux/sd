@@ -33,6 +33,7 @@
     if (matchMedia('(hover: none), (pointer: coarse)').matches) return;
     const dot = document.createElement('div');
     dot.className = 'cursor';
+    dot.innerHTML = '<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 1.5 L2 17.5 L6.2 13.6 L9 19 L11.8 17.6 L9 12.2 L14.5 12.2 Z"/></svg>';
     const ring = document.createElement('div');
     ring.className = 'cursor-ring';
     document.body.appendChild(dot);
@@ -43,14 +44,13 @@
     let rx = -100, ry = -100;   // ring trails — dot is instant
     let seen = false;
 
-    // Position the dot DIRECTLY from the event (zero lag).
-    // Use pointerrawupdate when available for sub-frame precision.
+    // Position the arrow tip DIRECTLY at the pointer (zero lag).
     function place(e) {
       mx = e.clientX;
       my = e.clientY;
       if (!seen) { rx = mx; ry = my; seen = true; }
-      // dot moves immediately, every event — no rAF, no lerp
-      dot.style.transform = `translate3d(${mx - 5}px, ${my - 5}px, 0)`;
+      // arrow tip (top-left of svg) sits exactly on the pointer — no offset
+      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
     }
 
     const opts = { passive: true };
@@ -60,11 +60,11 @@
     window.addEventListener('pointermove', place, opts);
     window.addEventListener('mousemove', place, opts);
 
-    // Ring follows on a continuous rAF — gentle damp, no transition on transform
+    // Ring follows on a continuous rAF — fast, tight damp for high sensitivity
     function loop() {
-      rx += (mx - rx) * 0.2;
-      ry += (my - ry) * 0.2;
-      ring.style.transform = `translate3d(${rx - 16}px, ${ry - 16}px, 0)`;
+      rx += (mx - rx) * 0.45;
+      ry += (my - ry) * 0.45;
+      ring.style.transform = `translate3d(${rx - 13}px, ${ry - 13}px, 0)`;
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
